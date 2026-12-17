@@ -2,7 +2,7 @@ import { Footer } from '@/components/Footer';
 import { Quote } from '@/components/Quote';
 import Project from '@/components/templates/Project';
 import Work from '@/components/templates/Work';
-import { PROJECTS, WORKS } from '@/data/data';
+import { PROJECTS, CODE_SAMPLES, WORKS } from '@/data/data';
 import { getProjects, getWorks } from '@/data/requests';
 import { createFileRoute } from '@tanstack/react-router';
 
@@ -14,17 +14,21 @@ export const Route = createFileRoute('/')({
     // const projects = await getProjects();
     const works = WORKS;
     const projects = PROJECTS;
-    return { works, projects };
+    const codeSamples = CODE_SAMPLES;
+    return { works, projects, codeSamples };
   },
 });
 
 function App() {
-  const { works, projects } = Route.useLoaderData();
+  const { works, projects, codeSamples } = Route.useLoaderData();
 
   return (
-    <div className="min-h-screen bg-slate-800 flex flex-col gap-4 p-4">
+    <div
+      className="min-h-screen bg-background flex flex-col gap-4 p-4"
+      id="top"
+    >
       <section className="relative py-20 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary/5 to-transparent"></div>
         <div className="relative max-w-5xl mx-auto">
           <div className="flex items-center justify-center gap-6 mb-6">
             <img
@@ -32,11 +36,11 @@ function App() {
               alt="Profile pic"
               className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover"
             />
-            <h1 className="text-6xl md:text-7xl font-black text-white [letter-spacing:-0.08em]">
+            <h1 className="text-6xl md:text-7xl font-black text-foreground [letter-spacing:-0.08em]">
               Evan Teague
             </h1>
           </div>
-          <p className="text-2xl md:text-3xl text-gray-300 mb-4 font-light">
+          <p className="text-2xl md:text-3xl text-muted-foreground mb-4 font-light">
             Senior Software Engineer | Full Stack Web Developer | Scrum master
           </p>
         </div>
@@ -71,13 +75,12 @@ function App() {
       </section>
       <section className="flex flex-col gap-4">
         {projects.map((project) => (
-          <Project
-            key={project.id}
-            title={project.title}
-            link={project.link}
-            image={project.image}
-            gitHub={project.gitHub}
-          />
+          <Project key={project.id} {...project} />
+        ))}
+      </section>
+      <section className="flex flex-col gap-4">
+        {codeSamples.map((project) => (
+          <Project key={project.id} {...project} />
         ))}
       </section>
       <section className="">

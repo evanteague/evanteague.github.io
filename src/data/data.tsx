@@ -60,6 +60,23 @@ export const WORKS = [
 export const PROJECTS = [
   {
     id: 1,
+    title: 'Calculate My Retirement',
+    link: 'https://www.calculatemyretirement.app/',
+    description:
+      'Unofficial help in figuring out how, when, and in what amount one should invest for retirement.',
+  },
+  {
+    id: 2,
+    title: 'Get Sorted TCG',
+    link: 'https://getsortedtcg.app/',
+    description:
+      'Inventory management software for hobbyists selling popular trading card games.',
+  },
+];
+
+export const CODE_SAMPLES = [
+  {
+    id: 1,
     title: 'Countdown timer',
     link: 'https://frontend-practice-countdown-timer.vercel.app/',
     gitHub:

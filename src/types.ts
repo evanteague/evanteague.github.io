@@ -7,8 +7,9 @@ interface Musing {
 interface Project {
   title: string;
   link: string;
-  image: string;
-  gitHub: string;
+  description?: string;
+  image?: string;
+  gitHub?: string;
 }
 
 interface Work {
